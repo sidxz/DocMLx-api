@@ -52,5 +52,6 @@ langchain-core = "*"
 langchain-community = "*"
 
 [dev-packages]
+autopep8 = "*"
 
 [requires]

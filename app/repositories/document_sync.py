@@ -56,6 +56,24 @@ def get_all_documents_sync() -> List[Document]:
             detail=f"Error retrieving all documents: {str(e)}",
         )
 
+def get_document_list_sync() -> List[str]:
+    """
+    Retrieve a list of all document file_path from the collection.
+
+    Returns:
+        List[str]: A list of all document file_path.
+    """
+    try:
+        collection = get_sync_collection("documents")
+        logger.debug("Retrieving all document file paths from collection")
+        cursor = collection.find({}, {"file_path": 1, "_id": 0})
+        return [doc["file_path"] for doc in cursor if "file_path" in doc]
+    except PyMongoError as e:
+        logger.error(f"Error retrieving all document file paths (sync): {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Error retrieving all document file paths: {str(e)}",
+        )
 
 def get_documents_by_authors_sync(authors: List[str]) -> List[Document]:
     """
