@@ -36,8 +36,9 @@ def export_documents_to_csv(filepath: str = "documents_summary.csv") -> None:
                 "ext_path": doc.ext_path,
                 "authors": ", ".join(doc.authors or []),
                 "date_published": doc.date_published.isoformat() if doc.date_published else None,
+                "title": doc.title,
                 "short_summary": doc.short_summary,
-                "executive_summary": doc.executive_summary,
+                
             })
 
         df = pd.DataFrame(rows)
